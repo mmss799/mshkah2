@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Misbah Design System — Tokens
+   Source: MISHKAH_SPEC.md 01-design-system.md
+   DO NOT invent new colors/radii/motion timings here — this file is meant
+   to match the spec verbatim. If something looks like it's missing, check
+   the spec before adding a new token; add a note to ARCHITECTURE.md instead
+   of freelancing.
+   ========================================================================== */
+
+:root {
+  /* --- Dark mode (default / primary) --- */
+  --bg:  #0f1117;  /* near-black, blue-gray undertone, NOT pure black */
+  --sf:  #181c27;  /* cards, list items */
+  --el:  #1e2333;  /* tooltips, dropdowns, elevated surfaces */
+  --gl:  rgba(24,28,39,.88); /* glass headers/navbars */
+
+  --t1:  #e8e4d9;  /* warm off-white primary text, NOT pure white */
+  --t2:  #9a9486;  /* muted warm gray secondary text */
+  --t3:  #5a5650;  /* disabled/placeholder */
+  --td:  #6b7fa3;  /* Arabic diacritics (تشكيل/حركات) ONLY */
+
+  --b1:  rgba(255,255,255,.07);
+  --b2:  rgba(255,255,255,.14);
+
+  --sh:  0 4px 28px rgba(0,0,0,.5);
+  --shS: 0 2px 10px rgba(0,0,0,.3);
+
+  /* --- Spacing / radius --- */
+  --r1: 8px;   /* small buttons, icon buttons */
+  --r2: 14px;  /* list items, medium cards */
+  --r3: 20px;  /* main cards, portals */
+  --r4: 28px;  /* bottom sheets/modals, top corners only */
+
+  /* --- Motion --- */
+  --tf: .15s cubic-bezier(.4,0,.2,1);  /* micro: hover/tap */
+  --ts: .28s cubic-bezier(.4,0,.2,1);  /* standard: page elements, color shifts */
+  --tl: .42s cubic-bezier(.4,0,.2,1);  /* macro: page transitions, sheet slides */
+
+  /* --- Layout constants --- */
+  --nav: 62px;
+  --nav-height: 62px;
+  --sidebar-width: min(300px, 88vw);
+  --reading-padding: 26px 18px;
+  --reading-end-padding: 50vh;
+
+  /* --- Typography --- */
+  --fs: 22px;   /* Arabic reading body default size, user-adjustable 14-38px */
+  --lh: 2.1;
+  --ws: .08em;
+
+  /* --- Default accent (dua) until a context is entered --- */
+  --ac:  #4a7fb5;
+  --acR: 74,127,181;
+}
+
+/* --- Light mode ("parchment" — NOT white) --- */
+[data-theme="light"] {
+  --bg: #f5f2eb;
+  --sf: #edeae1;
+  --el: #e5e1d6;
+  --gl: rgba(237,234,225,.92);
+
+  --t1: #1a1814;
+  --t2: #5a5448;
+  --t3: #9a9488;
+  --td: #7a8faa;
+
+  --b1: rgba(0,0,0,.07);
+  --b2: rgba(0,0,0,.14);
+
+  --sh: 0 4px 24px rgba(0,0,0,.12);
+  --shS: 0 2px 10px rgba(0,0,0,.08);
+}
+
+/* --- Semantic accents (contextual) ---
+   Dark-mode values below are the spec's canonical hex values.
+   Light-mode variants are deliberately desaturated ~15% / lightened ~10%
+   per the spec's "Known gap to fix" note, rather than reusing raw dark
+   values on a light background. */
+[data-section="dua"]     { --ac:#4a7fb5; --acR:74,127,181; }   /* steel blue */
+[data-section="ziyara"]  { --ac:#8b3a3a; --acR:139,58,58;  }   /* burgundy */
+[data-section="taaqib"]  { --ac:#3d6b5a; --acR:61,107,90;  }   /* forest green */
+[data-section="munajat"] { --ac:#7a5fa0; --acR:122,95,160; }   /* dusty violet */
+[data-section="aamal"]   { --ac:#c47f3a; --acR:196,127,58; }   /* aged gold */
+[data-section="salat"]   { --ac:#5a7a5a; --acR:90,122,90;  }   /* sage green */
+/* Books context: unified neutral theme, not a category accent (see spec) */
+[data-section="books"]   { --ac:#8a8578; --acR:138,133,120; }
+/* Uncategorized (temporary 120-entry bucket): visually neutral, same
+   family as the books theme, per 07-phasing-plan.md Phase 1 fallback rule */
+[data-section="uncategorized"] { --ac:#8a8578; --acR:138,133,120; }
+
+[data-theme="light"][data-section="dua"]     { --ac:#4a72a0; --acR:74,114,160; }
+[data-theme="light"][data-section="ziyara"]  { --ac:#93524f; --acR:147,82,79; }
+[data-theme="light"][data-section="taaqib"]  { --ac:#4c6f5f; --acR:76,111,95; }
+[data-theme="light"][data-section="munajat"] { --ac:#7d6693; --acR:125,102,147; }
+[data-theme="light"][data-section="aamal"]   { --ac:#a97a44; --acR:169,122,68; }
+[data-theme="light"][data-section="salat"]   { --ac:#5f7a5f; --acR:95,122,95; }
+[data-theme="light"][data-section="books"]   { --ac:#847e6f; --acR:132,126,111; }
+[data-theme="light"][data-section="uncategorized"] { --ac:#847e6f; --acR:132,126,111; }
+
+/* Accent-dependent properties transition together on context change */
+.themed-transition,
+.ico, .card, .portal, .nb, .item-bar, .ac-chip, .tog .tsl {
+  transition: background var(--ts), color var(--ts), border-color var(--ts), box-shadow var(--ts);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}

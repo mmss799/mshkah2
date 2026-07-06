@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>مشكاة — أدعية وزيارات</title>
+  <meta name="description" content="تطبيق أدعية وزيارات وأعمال إسلامية، يعمل بدون إنترنت بالكامل بعد التثبيت." />
+  <meta name="theme-color" content="#0f1117" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <!-- Fonts: Noto Naskh Arabic / Amiri for reading body text, per
+       01-design-system.md Typography. Per Constraint 1 (100% offline after
+       install), these are NOT linked from Google Fonts or any CDN — a
+       network font would break first-load-offline and airplane-mode use.
+       This build declares the two fonts via `local()` only, so if the
+       device already has them installed the exact typeface is used;
+       otherwise the CSS `font-family` fallback chain
+       ("Noto Naskh Arabic", "Amiri", serif) quietly drops to the system
+       serif. Vendoring the actual .woff2 files into /fonts and referencing
+       them with `src: url(...)` is a clean, low-risk follow-up the
+       operator can do any time (drop files in /fonts, add a url() src) —
+       flagged as an open item in ARCHITECTURE.md, not blocking Phase 1. -->
+  <style>
+    @font-face { font-family: 'Noto Naskh Arabic'; src: local('Noto Naskh Arabic'); font-display: swap; }
+    @font-face { font-family: 'Amiri'; src: local('Amiri'); font-display: swap; }
+  </style>
+
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/home.css" />
+  <link rel="stylesheet" href="./css/drawer.css" />
+  <link rel="stylesheet" href="./css/books.css" />
+  <link rel="stylesheet" href="./css/search.css" />
+  <link rel="stylesheet" href="./css/reader.css" />
+  <link rel="stylesheet" href="./css/favorites.css" />
+  <link rel="stylesheet" href="./css/tasks.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="empty-state" style="min-height:100vh;min-height:100dvh;">
+      <div class="ui-label">جاري التحميل…</div>
+    </div>
+  </div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

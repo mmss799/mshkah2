@@ -1,0 +1,215 @@
+/* ==========================================================================
+   Misbah Design System — Component Library
+   Source: MISHKAH_SPEC.md 01-design-system.md "Full token CSS" block.
+   Copied close to verbatim; only class names referenced by the spec are
+   used elsewhere in the app so behavior stays traceable back to the spec.
+   ========================================================================== */
+
+.glass {
+  background: var(--gl);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom: 1px solid var(--b1);
+}
+
+.ico {
+  width: 38px; height: 38px;
+  border-radius: var(--r1);
+  background: var(--el);
+  color: var(--t2);
+  display: flex; align-items: center; justify-content: center;
+  border: none; cursor: pointer;
+  transition: background var(--tf), color var(--tf), transform var(--tf);
+}
+.ico:active { transform: scale(.88); }
+.ico:hover { color: var(--t1); }
+.ico.ac { background: rgba(var(--acR),.2); color: var(--ac); }
+
+.card {
+  background: var(--sf);
+  border: 1px solid var(--b1);
+  border-radius: var(--r3);
+  transition: transform var(--tf), border-color var(--tf), background var(--ts);
+}
+.card:active { transform: scale(.98); }
+
+/* Theming intensity: cards/list items inside an active category/book
+   context get a noticeably tinted background + accent border (spec:
+   "increase from the .12 opacity token to something more perceptible in
+   this specific context-entry state, e.g. .16-.20"), not just a thin
+   4px side bar (.item-bar, unchanged/kept as an additional cue, not the
+   only one). Scoped to html[data-section] so Home's pre-context screen
+   (no [data-section] on <html>) is unaffected — category portals there
+   keep their own always-on .portal-bg treatment below. */
+html[data-section] .card {
+  background: rgba(var(--acR), .1);
+  border-color: rgba(var(--acR), .28);
+}
+
+.portal {
+  border-radius: var(--r3);
+  border: 1px solid rgba(var(--acR),.2);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--tf), box-shadow var(--tf);
+}
+.portal:active { transform: scale(.95); }
+.portal-bg { position: absolute; inset: 0; background: var(--ac); opacity: .12; }
+.portal-orb {
+  position: absolute; bottom: -24px; left: -24px;
+  width: 90px; height: 90px; border-radius: 50%;
+  background: var(--ac); opacity: .10;
+}
+
+.nb {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 8px 12px; border-radius: var(--r2);
+  color: var(--t3); border: none; background: none; cursor: pointer;
+  position: relative;
+  transition: color var(--tf), transform var(--tf);
+}
+.nb:active { transform: scale(.88); }
+.nb.on { color: var(--ac); }
+.nb::after {
+  content: ''; position: absolute; bottom: -1px; left: 50%;
+  transform: translateX(-50%);
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--ac); opacity: 0;
+  transition: opacity var(--tf);
+}
+.nb.on::after { opacity: .9; }
+
+.item-bar { width: 4px; border-radius: 2px; background: var(--ac); flex-shrink: 0; }
+
+.ac-chip {
+  background: rgba(var(--acR),.13); color: var(--ac);
+  border-radius: 10px; padding: 2px 8px; font-size: 11px; font-family: system-ui;
+}
+
+.tog { position: relative; width: 44px; height: 26px; flex-shrink: 0; }
+.tog input { opacity: 0; width: 0; height: 0; }
+.tsl {
+  position: absolute; inset: 0; background: var(--b2);
+  border-radius: 13px; cursor: pointer; transition: background var(--tf);
+}
+.tsl::before {
+  content: ''; position: absolute; width: 20px; height: 20px;
+  background: #fff; border-radius: 50%; top: 3px; right: 3px;
+  transition: transform var(--tf); box-shadow: 0 1px 4px rgba(0,0,0,.3);
+}
+.tog input:checked + .tsl { background: var(--ac); }
+.tog input:checked + .tsl::before { transform: translateX(-18px); }
+
+.sk {
+  background: linear-gradient(90deg, var(--sf) 25%, var(--el) 50%, var(--sf) 75%);
+  background-size: 200% 100%;
+  animation: sk 1.4s infinite;
+  border-radius: var(--r1);
+}
+@keyframes sk { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+.toast {
+  position: fixed; bottom: calc(var(--nav) + 14px); left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  background: var(--el); border: 1px solid var(--b2);
+  border-radius: var(--r3); padding: 9px 18px;
+  font-size: 13px; font-family: system-ui; color: var(--t1);
+  box-shadow: var(--sh); white-space: nowrap; z-index: 400;
+  opacity: 0; transition: opacity var(--tf), transform var(--tf);
+}
+.toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.sheet {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--sf);
+  border-radius: var(--r4) var(--r4) 0 0;
+  transform: translateY(100%);
+  transition: transform var(--ts);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  z-index: 500;
+}
+.sheet.on { transform: none; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.page-enter { animation: fadeUp var(--ts) both; }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: var(--b2); border-radius: 2px; }
+
+mark { background: rgba(var(--acR),.25); border-radius: 2px; color: inherit; }
+
+.ar-text {
+  font-family: "Noto Naskh Arabic", "Amiri", serif;
+  font-size: var(--fs);
+  line-height: var(--lh);
+  word-spacing: var(--ws);
+  text-align: justify;
+  direction: rtl;
+  color: var(--t1);
+}
+.diac { color: var(--td); }
+
+/* --- Progress ring (SVG) --- */
+.progress-ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+.progress-ring .track { stroke: var(--b2); }
+.progress-ring .fill {
+  stroke: var(--ac);
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transition: stroke-dashoffset var(--ts);
+}
+
+/* --- Sidebar / drawer --- */
+.drawer-scrim {
+  position: fixed; inset: 0; background: rgba(0,0,0,.5);
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--ts);
+  z-index: 490;
+}
+.drawer-scrim.on { opacity: 1; pointer-events: auto; }
+.drawer {
+  position: fixed; top: 0; bottom: 0; right: 0;
+  width: var(--sidebar-width);
+  background: var(--sf);
+  box-shadow: var(--sh);
+  transform: translateX(110%);
+  transition: transform var(--ts);
+  z-index: 495;
+  display: flex; flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.drawer.on { transform: none; }
+
+/* --- Bottom nav bar --- */
+.bottom-nav {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  height: var(--nav-height);
+  display: flex; align-items: center; justify-content: space-around;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  z-index: 300;
+  background-image: none;
+  transition: background-image var(--ts);
+}
+/* Theming intensity: nav chrome itself gains a faint accent tint on
+   context entry, on top of whatever base/glass background .bottom-nav
+   already has, so it doesn't look like an untouched bar with just one
+   colored dot on it. */
+html[data-section] .bottom-nav {
+  background-image: linear-gradient(0deg, rgba(var(--acR), .16), rgba(var(--acR), .03) 75%, transparent);
+}
+
+.content-area {
+  padding-bottom: calc(var(--nav-height) + 8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}

@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Books tab — per 03-books-and-search.md.
+   Unified neutral theme: book tiles never use per-category accent colors.
+   The only [data-section="books"] source is the <html> attribute set by
+   context.js's applyToDocument() (books context) — this file just styles
+   using --ac like everywhere else, and --ac already resolves to the
+   neutral books tone from tokens.css whenever a book context is entered.
+   ========================================================================== */
+
+.books-screen { padding: 10px 14px 0 14px; }
+
+.books-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.books-sort-label {
+  font-size: 13px;
+  color: var(--t2);
+}
+
+.sort-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.sort-option {
+  padding: 8px 14px;
+  border-radius: var(--r2);
+  background: var(--el);
+  color: var(--t2);
+  border: none;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background var(--tf), color var(--tf);
+}
+.sort-option:hover { color: var(--t1); }
+.sort-option:active { transform: scale(.96); }
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.book-tile {
+  position: relative;
+  padding: 16px 12px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.book-tile.dragging { opacity: .4; }
+.book-tile .book-drag-handle {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  color: var(--t3);
+  cursor: grab;
+}
+.book-tile-icon { color: var(--ac); }
+.book-tile-title {
+  color: var(--t1);
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
+}
+.book-tile-count {
+  font-size: 11px;
+  color: var(--t2);
+}
+.book-tile-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+.book-cat-chip { font-size: 10px; padding: 1px 7px; }
+
+/* --- Book Context screen (entries grouped by category within a book) --- */
+.book-context-screen { padding: 10px 14px 0 14px; }
+.book-ctx-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ac);
+  display: inline-block;
+}
+.book-entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.book-entry-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  cursor: pointer;
+}
+.book-entry-item .bei-title {
+  flex: 1;
+  color: var(--t1);
+  min-width: 0;
+}

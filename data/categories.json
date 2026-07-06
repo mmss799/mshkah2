@@ -1,0 +1,37 @@
+[
+  {
+    "id": "dua",
+    "name": "دعاء",
+    "count": 282
+  },
+  {
+    "id": "ziyara",
+    "name": "زيارة",
+    "count": 123
+  },
+  {
+    "id": "salat",
+    "name": "صلاة",
+    "count": 85
+  },
+  {
+    "id": "aamal",
+    "name": "عمل",
+    "count": 112
+  },
+  {
+    "id": "munajat",
+    "name": "مناجاة",
+    "count": 17
+  },
+  {
+    "id": "taaqib",
+    "name": "تعقيبات",
+    "count": 10
+  },
+  {
+    "id": "uncategorized",
+    "name": "غير مصنف",
+    "count": 120
+  }
+]

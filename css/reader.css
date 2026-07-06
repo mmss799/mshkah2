@@ -1,0 +1,331 @@
+/* ==========================================================================
+   Reader screen — per 05-reader.md. Features are grouped via progressive
+   disclosure (sheets), matching the spec's explicit instruction not to
+   present everything flat/simultaneously.
+   ========================================================================== */
+
+.reader-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+}
+
+.reader-header-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* Star toggle (النجمة) in the reader header — filled + accent-colored once
+   the entry is saved to Favorites, per 04-favorites-and-tasks.md. */
+.header-actions .ico.starred { color: var(--ac); }
+
+/* --- Progress track (thin vertical-feel line at the RTL reading edge,
+   rendered here as a slim horizontal bar under the header for simplicity
+   and cross-device consistency; the numeric badge is the second required
+   indicator) --- */
+.reader-progress-track {
+  height: 3px;
+  background: var(--b1);
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.reader-progress-fill {
+  position: absolute;
+  top: 0; right: 0; /* RTL: fills from the reading-start side */
+  height: 100%;
+  width: 0;
+  background: var(--ac);
+  transition: width var(--tf);
+}
+
+.reader-percent-badge {
+  position: fixed;
+  bottom: calc(var(--nav) + 70px);
+  left: 14px;
+  background: var(--el);
+  color: var(--t2);
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: var(--r2);
+  box-shadow: var(--shS);
+  z-index: 150;
+  pointer-events: none;
+}
+
+.reader-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.reader-content {
+  padding: var(--reading-padding);
+  padding-bottom: calc(var(--nav) + 90px);
+  max-width: 720px;
+  margin: 0 auto;
+}
+.reader-content[data-bg-variant="warm"] { background: rgba(196,127,58,.04); }
+.reader-content[data-bg-variant="cool"] { background: rgba(74,127,181,.05); }
+
+.reader-title {
+  font-weight: 700;
+  font-size: calc(var(--fs) * .95);
+  margin-bottom: 6px;
+  color: var(--t1);
+}
+.reader-sources {
+  font-size: 11.5px;
+  color: var(--t3);
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+.reader-body { white-space: pre-wrap; }
+
+.reader-content[data-diacritic-color="muted"] .diac { color: var(--t3); }
+.reader-content[data-diacritic-color="off"] .diac { color: inherit; }
+
+.reader-end-pad { height: 0; transition: height var(--ts); }
+.reader-end-pad.on { height: var(--reading-end-padding); }
+
+/* --- Inline markers --- */
+.variant-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: rgba(196,127,58,.18);
+  color: #c47f3a;
+  border: none;
+  font-size: 11px;
+  vertical-align: middle;
+  margin: 0 2px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+}
+.variant-marker--uncertain { opacity: .55; }
+.variant-marker:active { transform: scale(.85); }
+
+.repetition-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: var(--r1);
+  background: rgba(var(--acR),.16);
+  color: var(--ac);
+  border: none;
+  font-size: 12px;
+  font-family: system-ui;
+  vertical-align: middle;
+  margin: 0 3px;
+  cursor: pointer;
+}
+.repetition-marker:active { transform: scale(.92); }
+
+.manual-tasbih-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  background: var(--el);
+  color: var(--t2);
+  border: none;
+  border-radius: var(--r2);
+  padding: 10px 14px;
+  font-size: 12px;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+
+.glossary-term {
+  border-bottom: 1px dotted var(--t3);
+  cursor: pointer;
+}
+
+.search-jump-target { background: rgba(var(--acR),.25); border-radius: 3px; transition: background 1.2s ease; }
+.search-jump-flash { background: rgba(var(--acR),.5); }
+
+/* --- Variant sheet --- */
+.variant-sheet { max-height: 70vh; overflow-y: auto; padding: 18px 18px 24px 18px; }
+.sheet-handle {
+  width: 36px; height: 4px; border-radius: 2px;
+  background: var(--b2);
+  margin: 0 auto 14px auto;
+}
+.sheet-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px;
+}
+.sheet-title {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 700; color: var(--t1);
+}
+.sheet-caveat {
+  display: flex; gap: 8px; align-items: flex-start;
+  background: rgba(196,127,58,.12);
+  color: #c4a03a;
+  border-radius: var(--r2);
+  padding: 10px 12px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+.variant-list { display: flex; flex-direction: column; gap: 10px; }
+.variant-row {
+  background: var(--el);
+  border-radius: var(--r2);
+  padding: 10px 12px;
+}
+.variant-row-book { font-size: 11px; color: var(--t3); margin-bottom: 4px; }
+.variant-row-text { color: var(--t1); }
+.variant-missing { color: var(--t3); font-size: 12px; }
+
+/* --- Tasbih widget --- */
+.tasbih-widget {
+  position: fixed;
+  bottom: calc(var(--nav) + 16px);
+  left: 50%;
+  transform: translateX(-50%) translateY(20px) scale(.9);
+  background: var(--el);
+  border: 1px solid var(--b2);
+  border-radius: var(--r4);
+  box-shadow: var(--sh);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 350;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ts), transform var(--ts);
+}
+.tasbih-widget.on { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); pointer-events: auto; }
+.tasbih-count {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ac);
+  min-width: 46px;
+  text-align: center;
+  font-family: system-ui;
+}
+.tasbih-count--done { color: #5a7a5a; }
+.tasbih-target { font-size: 11px; color: var(--t3); min-width: 40px; }
+.tasbih-tap {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: var(--ac);
+  color: #fff;
+  border: none;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.tasbih-tap:active { transform: scale(.9); }
+.tasbih-close, .tasbih-reset { color: var(--t3); }
+
+/* --- Text selection toolbar --- */
+.selection-toolbar {
+  position: fixed;
+  display: flex;
+  gap: 4px;
+  background: var(--el);
+  border: 1px solid var(--b2);
+  border-radius: var(--r2);
+  padding: 6px;
+  box-shadow: var(--sh);
+  z-index: 600;
+}
+.color-picker {
+  position: fixed;
+  display: flex;
+  gap: 8px;
+  background: var(--el);
+  border: 1px solid var(--b2);
+  border-radius: var(--r3);
+  padding: 10px;
+  box-shadow: var(--sh);
+  z-index: 600;
+}
+.color-swatch {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--b2);
+  cursor: pointer;
+}
+.color-swatch:active { transform: scale(.88); }
+
+.note-sheet { padding: 18px 18px 24px 18px; }
+.note-selected-text {
+  background: var(--el);
+  border-radius: var(--r2);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  color: var(--t2);
+  max-height: 90px;
+  overflow-y: auto;
+}
+.note-textarea {
+  width: 100%;
+  min-height: 90px;
+  background: var(--sf);
+  border: 1px solid var(--b1);
+  border-radius: var(--r2);
+  padding: 10px 12px;
+  color: var(--t1);
+  font-size: 14px;
+  margin-bottom: 12px;
+  resize: vertical;
+}
+.note-textarea::placeholder { color: var(--t3); }
+
+/* --- Readability sheet --- */
+.readability-sheet { padding: 18px 18px 28px 18px; max-height: 80vh; overflow-y: auto; }
+.rc-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--b1);
+}
+.rc-row:last-child { border-bottom: none; }
+.rc-row--col { flex-direction: column; align-items: stretch; gap: 8px; }
+.rc-label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--t2); }
+.rc-stepper { display: flex; align-items: center; gap: 12px; }
+.rc-value { font-size: 13px; color: var(--t1); min-width: 40px; text-align: center; font-family: system-ui; }
+.rc-chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* --- Khushu Mode --- */
+.khushu-mode .reader-content { padding-top: 40px; }
+.khushu-exit-hint {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  background: var(--el);
+  color: var(--t2);
+  border: none;
+  border-radius: var(--r3);
+  padding: 8px 16px;
+  font-size: 11.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity var(--ts), transform var(--ts);
+  z-index: 700;
+  pointer-events: none;
+}
+.khushu-exit-hint.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Shared chrome (bottom nav) lives in main.js's shell, outside this
+   screen's own element — hidden via a body-level class so Khushu Mode
+   truly hides ALL chrome per spec, not just this screen's own header. */
+body.khushu-active .bottom-nav { display: none !important; }

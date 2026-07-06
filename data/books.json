@@ -1,0 +1,135 @@
+[
+  {
+    "id": "mafatih-jinan",
+    "title": "مفاتيح الجنان",
+    "entryCount": 137,
+    "categoryBreakdown": {
+      "ziyara": 52,
+      "dua": 24,
+      "taaqib": 8,
+      "uncategorized": 16,
+      "salat": 17,
+      "munajat": 1,
+      "aamal": 19
+    }
+  },
+  {
+    "id": "misbah-mutahajjid",
+    "title": "مصباح المتهجد",
+    "entryCount": 108,
+    "categoryBreakdown": {
+      "aamal": 4,
+      "dua": 41,
+      "uncategorized": 4,
+      "salat": 52,
+      "taaqib": 1,
+      "ziyara": 6
+    }
+  },
+  {
+    "id": "falah-sail",
+    "title": "فلاح السائل ونجاح المسائل",
+    "entryCount": 106,
+    "categoryBreakdown": {
+      "aamal": 82,
+      "dua": 9,
+      "uncategorized": 11,
+      "salat": 4
+    }
+  },
+  {
+    "id": "sahifa-sadiqiya",
+    "title": "الصحيفة الصادقية",
+    "entryCount": 91,
+    "categoryBreakdown": {
+      "dua": 88,
+      "uncategorized": 2,
+      "munajat": 1
+    }
+  },
+  {
+    "id": "sahifa-sajjadiya",
+    "title": "الصحيفة السجادية",
+    "entryCount": 83,
+    "categoryBreakdown": {
+      "dua": 67,
+      "aamal": 1,
+      "munajat": 15
+    }
+  },
+  {
+    "id": "balad-amin",
+    "title": "البلد الأمين والدرع الحصين",
+    "entryCount": 79,
+    "categoryBreakdown": {
+      "aamal": 4,
+      "dua": 46,
+      "ziyara": 20,
+      "uncategorized": 9
+    }
+  },
+  {
+    "id": "mazar-mashhadi",
+    "title": "المزار الكبير",
+    "entryCount": 41,
+    "categoryBreakdown": {
+      "ziyara": 32,
+      "salat": 2,
+      "uncategorized": 6,
+      "aamal": 1
+    }
+  },
+  {
+    "id": "jamal-usbu",
+    "title": "جمال الأسبوع بكمال العمل المشروع",
+    "entryCount": 40,
+    "categoryBreakdown": {
+      "salat": 8,
+      "ziyara": 1,
+      "uncategorized": 24,
+      "aamal": 4,
+      "dua": 2,
+      "taaqib": 1
+    }
+  },
+  {
+    "id": "miftah-falah",
+    "title": "مفتاح الفلاح",
+    "entryCount": 27,
+    "categoryBreakdown": {
+      "uncategorized": 27
+    }
+  },
+  {
+    "id": "mazar-shahid-awwal",
+    "title": "المزار",
+    "entryCount": 25,
+    "categoryBreakdown": {
+      "ziyara": 18,
+      "salat": 2,
+      "dua": 2,
+      "uncategorized": 2,
+      "aamal": 1
+    }
+  },
+  {
+    "id": "dawat-rawandi",
+    "title": "الدعوات",
+    "entryCount": 16,
+    "categoryBreakdown": {
+      "uncategorized": 10,
+      "dua": 4,
+      "salat": 1,
+      "ziyara": 1
+    }
+  },
+  {
+    "id": "uddat-dai",
+    "title": "عدة الداعي ونجاح الساعي",
+    "entryCount": 15,
+    "categoryBreakdown": {
+      "dua": 6,
+      "uncategorized": 9
+    }
+  }
+]

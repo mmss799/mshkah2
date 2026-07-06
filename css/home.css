@@ -1,0 +1,198 @@
+/* ==========================================================================
+   Home screen — per 02-navigation-and-home.md
+   Three stacked sections: Today's Summary Widget, Categories Grid +
+   Special Occasions, Resume Reading.
+   ========================================================================== */
+
+.home-scroll {
+  padding: 10px 14px 0 14px;
+}
+
+/* --- Today's Summary Widget --- */
+.summary-widget {
+  border-radius: var(--r3);
+  background: var(--sf);
+  border: 1px solid var(--b1);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+.summary-widget:active { transform: scale(.98); }
+.summary-widget .sw-date {
+  font-size: 12.5px;
+  color: var(--t2);
+  margin-bottom: 4px;
+}
+.summary-widget .sw-main {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--t1);
+}
+.summary-widget .sw-chevron {
+  color: var(--t3);
+  flex-shrink: 0;
+}
+
+/* --- Categories grid --- */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.category-portal {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 6px;
+  text-align: center;
+}
+.category-portal .cat-icon {
+  color: var(--ac);
+  position: relative;
+  z-index: 1;
+}
+.category-portal .cat-name {
+  position: relative; z-index: 1;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--t1);
+}
+.category-portal .cat-count {
+  position: relative; z-index: 1;
+  font-size: 11px;
+  color: var(--t2);
+}
+
+/* --- Special occasions section --- */
+.occasions-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin: 0 -14px 22px -14px;
+  padding-inline: 14px;
+  scroll-snap-type: x proximity;
+}
+.occasions-strip::-webkit-scrollbar { display: none; }
+.occasion-card {
+  flex: 0 0 auto;
+  width: 168px;
+  padding: 14px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 92px;
+}
+.occasion-card .oc-label {
+  font-size: 10.5px;
+  color: var(--ac);
+  font-weight: 700;
+}
+.occasion-card .oc-title {
+  font-size: 13.5px;
+  color: var(--t1);
+  font-weight: 600;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.occasion-card .oc-cat {
+  font-size: 10.5px;
+  color: var(--t2);
+}
+
+/* --- Resume reading --- */
+.resume-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.resume-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+.resume-item .item-bar { align-self: stretch; }
+.resume-item .ri-body {
+  flex: 1;
+  min-width: 0;
+}
+.resume-item .ri-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--t1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.resume-item .ri-meta {
+  font-size: 11.5px;
+  color: var(--t2);
+  margin-top: 2px;
+}
+.resume-item .ri-reset {
+  flex-shrink: 0;
+}
+
+/* --- Smart refresh banner --- */
+.refresh-banner {
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  color: var(--t2);
+  background: rgba(var(--acR), .12);
+  border-color: rgba(var(--acR), .22);
+}
+.refresh-banner .rb-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.refresh-banner .rb-close {
+  flex-shrink: 0;
+  width: 30px; height: 30px;
+}
+
+/* --- Stub screens ("قيد التطوير") --- */
+.stub-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.stub-screen .stub-icon {
+  color: var(--ac);
+  opacity: .6;
+}
+.stub-screen .stub-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--t1);
+}
+.stub-screen .stub-sub {
+  font-size: 13px;
+  color: var(--t2);
+  max-width: 260px;
+}
